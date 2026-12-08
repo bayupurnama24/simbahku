@@ -18,8 +18,8 @@ export default async function Home() {
         <section className="hero">
           <div className="container hero-grid">
             <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-bold">
-                <ShieldCheck size={15} />
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-white/95">
+                <ShieldCheck size={14} />
                 Transparan • Informatif • Berkelanjutan
               </div>
               <h1>Monitoring Berita Acara Pleno Rutin</h1>
@@ -29,7 +29,7 @@ export default async function Home() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="#monitoring" className="btn btn-hero-primary">
-                  Lihat Monitoring <ArrowRight size={17} />
+                  Lihat Monitoring <ArrowRight size={16} />
                 </Link>
                 <Link href="/berita-acara" className="btn btn-hero-secondary">
                   Semua berita acara
@@ -37,8 +37,8 @@ export default async function Home() {
               </div>
             </div>
             <div className="hero-panel">
-              <div className="mb-2 flex items-center gap-2 text-sm font-bold">
-                <TrendingUp size={18} />
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/80">
+                <TrendingUp size={15} />
                 Ringkasan monitoring
               </div>
               <div className="hero-metric">
@@ -64,8 +64,8 @@ export default async function Home() {
             <div className="page-head">
               <div>
                 <span className="eyebrow">Dashboard publik</span>
-                <h2 className="mt-2 text-3xl font-black">Gambaran tindak lanjut pleno</h2>
-                <p className="muted">Data ringkas untuk membantu masyarakat mengikuti perkembangan pekerjaan.</p>
+                <h2 className="page-title">Gambaran tindak lanjut pleno</h2>
+                <p className="page-subtitle">Data ringkas untuk membantu masyarakat mengikuti perkembangan pekerjaan.</p>
               </div>
             </div>
             <PublicDashboard items={items} />

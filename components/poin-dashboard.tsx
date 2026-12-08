@@ -122,7 +122,7 @@ export function PoinDashboard({ items, mode }: { items: BeritaAcaraData[]; mode:
               } as React.CSSProperties
             }
           >
-            <div className="mb-3 flex items-center justify-between">
+            <div className="flex items-start justify-between gap-2.5">
               <span className="stat-label">{label}</span>
               <div
                 className="stat-icon-wrap"
@@ -132,7 +132,7 @@ export function PoinDashboard({ items, mode }: { items: BeritaAcaraData[]; mode:
                   borderColor: `${theme.from}33`,
                 }}
               >
-                <Icon size={19} />
+                <Icon size={17} />
               </div>
             </div>
             <div className="stat-value">{stats[key]}</div>
@@ -144,45 +144,99 @@ export function PoinDashboard({ items, mode }: { items: BeritaAcaraData[]; mode:
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="eyebrow">Progress poin rencana</span>
-            <h2 className="mt-2 text-2xl font-black">{progress}% rata-rata penyelesaian</h2>
-            <p className="muted mb-0 text-sm">Dihitung dari seluruh poin yang tampil setelah filter diterapkan.</p>
+            <h2 className="mt-1 text-lg font-bold text-gray-900">{progress}% rata-rata penyelesaian</h2>
+            <p className="mt-0.5 text-xs text-gray-500">Dihitung dari seluruh poin aktif yang tampil setelah filter diterapkan.</p>
           </div>
           <div className="min-w-48 flex-1 sm:max-w-xs">
-            <div className="mb-2 flex items-center justify-between text-sm font-bold">
+            <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-gray-700">
               <span>Progress</span>
               <span>{progress}%</span>
             </div>
-            <div className="progress"><span style={{ width: progress + "%" }} /></div>
+            <div className="progress">
+              <span style={{ width: progress + "%" }} />
+            </div>
           </div>
         </div>
       </section>
 
       <section className="card p-5">
         <div className="mb-4">
-          <h2 className="text-xl font-extrabold">Daftar Poin Rencana</h2>
-          <p className="muted text-sm">Cari poin berdasarkan isi rencana, berita acara, penanggung jawab, status, target, dan evidence.</p>
+          <h2 className="text-base font-bold text-gray-900">Daftar Poin Rencana</h2>
+          <p className="mt-0.5 text-xs text-gray-500">
+            Cari poin berdasarkan isi rencana, berita acara, penanggung jawab, status, target, dan evidence.
+          </p>
         </div>
 
-        <div className="filter-grid poin-filter-grid mb-5">
-          <label className="relative">
-            <Search size={17} className="absolute left-3 top-3.5 text-gray-400" />
-            <input className="input pl-10" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Cari poin, BA, indikator, catatan..." />
+        <div className="filter-grid poin-filter-grid mb-4">
+          <label className="relative block">
+            <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              className="input pl-9"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Cari poin, BA, indikator, catatan..."
+            />
           </label>
-          <select className="input" value={month} onChange={(e) => { setMonth(e.target.value); setPage(1); }}>
+          <select
+            className="input"
+            value={month}
+            onChange={(e) => {
+              setMonth(e.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">Semua bulan target</option>
-            {BULAN.map((x, i) => <option value={i + 1} key={x}>{x}</option>)}
+            {BULAN.map((x, i) => (
+              <option value={i + 1} key={x}>
+                {x}
+              </option>
+            ))}
           </select>
-          <select className="input" value={year} onChange={(e) => { setYear(e.target.value); setPage(1); }}>
+          <select
+            className="input"
+            value={year}
+            onChange={(e) => {
+              setYear(e.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">Semua tahun</option>
-            {years.map((x) => <option key={x}>{x}</option>)}
+            {years.map((x) => (
+              <option key={x}>{x}</option>
+            ))}
           </select>
-          <select className="input" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
+          <select
+            className="input"
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">Semua status</option>
-            {Object.entries(STATUS_LABEL).map(([k, v]) => <option value={k} key={k}>{v}</option>)}
+            {Object.entries(STATUS_LABEL).map(([k, v]) => (
+              <option value={k} key={k}>
+                {v}
+              </option>
+            ))}
           </select>
-          <select className="input" value={pj} onChange={(e) => { setPj(e.target.value); setPage(1); }}>
+          <select
+            className="input"
+            value={pj}
+            onChange={(e) => {
+              setPj(e.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">Semua penanggung jawab</option>
-            {Object.entries(PJ_LABEL).map(([k, v]) => <option value={k} key={k}>{v.replace("Subbagian ", "")}</option>)}
+            {Object.entries(PJ_LABEL).map(([k, v]) => (
+              <option value={k} key={k}>
+                {v.replace("Subbagian ", "")}
+              </option>
+            ))}
           </select>
           <select className="input" value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="target-nearest">Target terdekat</option>
@@ -190,26 +244,70 @@ export function PoinDashboard({ items, mode }: { items: BeritaAcaraData[]; mode:
             <option value="status">Urut status</option>
             <option value="evidence">Evidence terbanyak</option>
           </select>
-          <button className="btn btn-secondary" onClick={reset}>Reset</button>
+          <button type="button" className="btn btn-secondary" onClick={reset}>
+            Reset
+          </button>
         </div>
 
         {paged.length ? (
           <>
             <div className="table-wrap">
               <table className="table">
-                <thead><tr><th>Poin Rencana</th><th>Berita Acara</th><th>Target</th><th>Penanggung Jawab</th><th>Status</th><th>Evidence</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Poin Rencana</th>
+                    <th>Berita Acara</th>
+                    <th>Target</th>
+                    <th>Penanggung Jawab</th>
+                    <th>Status</th>
+                    <th>Evidence</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody>
                   {paged.map((point) => {
                     const detailHref = "/" + mode + "/berita-acara/" + point.beritaAcaraId;
+                    const hasDeadlineAlert = Boolean(deadlineState(point));
                     return (
                       <tr key={point.id}>
-                        <td><strong className="block leading-snug">{point.detailPoin}</strong><span className="muted text-xs">{point.indikatorOutput}</span></td>
-                        <td><Link className="font-bold text-red-900" href={detailHref}>{point.beritaAcaraNama}</Link><span className="muted block text-xs">{point.beritaAcaraNomor}</span></td>
-                        <td><span className="block font-bold">{formatDate(point.targetPelaksanaan)}</span><DeadlineBadge point={point} /></td>
-                        <td className="text-sm">{PJ_LABEL[point.penanggungJawab]}</td>
-                        <td><StatusBadge status={point.status} /></td>
-                        <td><span className="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-xs font-bold text-gray-700">{point.evidence?.length || 0} file/link</span></td>
-                        <td>{mode === "admin" ? <Link className="btn btn-primary whitespace-nowrap" href={"/admin/poin/" + point.id + "/edit"}>Edit</Link> : <Link className="font-bold text-red-900" href={detailHref}>Lihat BA <ExternalLink size={14} className="inline" /></Link>}</td>
+                        <td className="min-w-60">
+                          <strong className="block font-semibold leading-snug text-gray-900">{point.detailPoin}</strong>
+                          <span className="mt-1 block text-xs leading-relaxed text-gray-500">{point.indikatorOutput}</span>
+                        </td>
+                        <td className="min-w-44">
+                          <Link className="block font-semibold leading-snug text-red-900 hover:underline" href={detailHref}>
+                            {point.beritaAcaraNama}
+                          </Link>
+                          <span className="mt-1 block text-xs text-gray-500">{point.beritaAcaraNomor}</span>
+                        </td>
+                        <td className="whitespace-nowrap">
+                          <span className="block font-medium text-gray-800">{formatDate(point.targetPelaksanaan)}</span>
+                          {hasDeadlineAlert && (
+                            <div className="mt-1.5">
+                              <DeadlineBadge point={point} />
+                            </div>
+                          )}
+                        </td>
+                        <td className="min-w-40 text-xs font-medium leading-snug text-gray-700">{PJ_LABEL[point.penanggungJawab]}</td>
+                        <td className="whitespace-nowrap">
+                          <StatusBadge status={point.status} />
+                        </td>
+                        <td className="whitespace-nowrap">
+                          <span className="inline-flex rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-700">
+                            {point.evidence?.length || 0} link
+                          </span>
+                        </td>
+                        <td className="whitespace-nowrap text-right">
+                          {mode === "admin" ? (
+                            <Link className="btn btn-primary px-3 py-1.5 text-xs" href={"/admin/poin/" + point.id + "/edit"}>
+                              Edit
+                            </Link>
+                          ) : (
+                            <Link className="inline-flex items-center gap-1 text-xs font-semibold text-red-900 hover:underline" href={detailHref}>
+                              Lihat BA <ExternalLink size={13} />
+                            </Link>
+                          )}
+                        </td>
                       </tr>
                     );
                   })}
@@ -223,29 +321,48 @@ export function PoinDashboard({ items, mode }: { items: BeritaAcaraData[]; mode:
                 return (
                   <article className="card p-4" key={point.id}>
                     <span className="eyebrow">{point.beritaAcaraNomor}</span>
-                    <h3 className="mt-2 text-base leading-snug">{point.detailPoin}</h3>
-                    <div className="my-3 flex flex-wrap gap-2"><StatusBadge status={point.status} /><DeadlineBadge point={point} /></div>
-                    <div className="mb-3 grid gap-2 text-sm">
-                      <span className="flex gap-2"><Clock3 size={16} /> Target {formatDate(point.targetPelaksanaan)}</span>
-                      <span className="flex gap-2"><UserRound size={16} /> {PJ_LABEL[point.penanggungJawab]}</span>
-                      <span className="flex gap-2"><FileCheck2 size={16} /> {point.evidence?.length || 0} evidence</span>
+                    <h3 className="mt-1.5 text-sm font-bold leading-snug text-gray-900">{point.detailPoin}</h3>
+                    <div className="my-2.5 flex flex-wrap gap-1.5">
+                      <StatusBadge status={point.status} />
+                      <DeadlineBadge point={point} />
                     </div>
-                    <Link className="btn btn-primary w-full" href={mode === "admin" ? "/admin/poin/" + point.id + "/edit" : detailHref}>{mode === "admin" ? "Edit poin" : "Lihat berita acara"}</Link>
+                    <div className="mb-3.5 grid gap-1.5 text-xs text-gray-600">
+                      <span className="flex items-center gap-2">
+                        <Clock3 size={14} className="shrink-0 text-gray-400" /> Target {formatDate(point.targetPelaksanaan)}
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <UserRound size={14} className="shrink-0 text-gray-400" /> {PJ_LABEL[point.penanggungJawab]}
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <FileCheck2 size={14} className="shrink-0 text-gray-400" /> {point.evidence?.length || 0} evidence
+                      </span>
+                    </div>
+                    <Link className="btn btn-primary w-full text-xs" href={mode === "admin" ? "/admin/poin/" + point.id + "/edit" : detailHref}>
+                      {mode === "admin" ? "Edit poin" : "Lihat berita acara"}
+                    </Link>
                   </article>
                 );
               })}
             </div>
 
-            <div className="mt-5 flex items-center justify-between text-sm">
+            <div className="mt-4 flex items-center justify-between text-xs">
               <span className="muted">{filtered.length} poin ditemukan</span>
-              <div className="flex gap-2">
-                <button disabled={page === 1} className="btn btn-secondary disabled:opacity-40" onClick={() => setPage((p) => p - 1)}>Sebelumnya</button>
-                <span className="px-2 py-2">{page}/{pages}</span>
-                <button disabled={page === pages} className="btn btn-secondary disabled:opacity-40" onClick={() => setPage((p) => p + 1)}>Berikutnya</button>
+              <div className="flex items-center gap-2">
+                <button disabled={page === 1} className="btn btn-secondary px-3 py-1.5 text-xs disabled:opacity-40" onClick={() => setPage((p) => p - 1)}>
+                  Sebelumnya
+                </button>
+                <span className="px-2 font-medium text-gray-600">
+                  {page}/{pages}
+                </span>
+                <button disabled={page === pages} className="btn btn-secondary px-3 py-1.5 text-xs disabled:opacity-40" onClick={() => setPage((p) => p + 1)}>
+                  Berikutnya
+                </button>
               </div>
             </div>
           </>
-        ) : <div className="empty">Tidak ada poin rencana yang sesuai dengan filter.</div>}
+        ) : (
+          <div className="empty">Tidak ada poin rencana yang sesuai dengan filter.</div>
+        )}
       </section>
     </div>
   );

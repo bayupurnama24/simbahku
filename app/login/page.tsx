@@ -11,9 +11,9 @@ export default async function Page() {
 
   return (
     <main className="login-page min-h-screen">
-      <div className="container grid min-h-screen place-items-center py-10">
+      <div className="container grid min-h-screen place-items-center py-8">
         <div className="w-full max-w-md">
-          <Link href="/" className="mb-5 inline-block font-bold text-red-950">
+          <Link href="/" className="mb-4 inline-block text-xs font-semibold text-red-900 hover:underline">
             ← Kembali ke halaman publik
           </Link>
           <LoginForm />

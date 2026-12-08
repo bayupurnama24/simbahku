@@ -11,8 +11,8 @@ export default async function Page() {
       <div className="page-head">
         <div>
           <span className="eyebrow">Kelola tindak lanjut</span>
-          <h1 className="mt-2 text-3xl font-black">Poin Rencana</h1>
-          <p className="muted">Pantau, cari, dan perbarui seluruh poin rencana dari semua berita acara.</p>
+          <h1 className="page-title">Poin Rencana</h1>
+          <p className="page-subtitle">Pantau, cari, dan perbarui seluruh poin rencana dari semua berita acara.</p>
         </div>
       </div>
       {isDemoMode() && <div className="notice mb-4">Mode demo aktif. Sambungkan database untuk mengaktifkan perubahan data.</div>}

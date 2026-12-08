@@ -222,13 +222,13 @@ export function PoinForm({ beritaAcaraId, initial }: { beritaAcaraId: string; in
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="eyebrow">Dokumentasi pendukung</span>
-              <h2 className="mt-1 text-xl font-black">Evidence</h2>
-              <p className="muted mb-0 text-sm">
+              <h2 className="mt-1 text-base font-bold text-gray-900">Evidence</h2>
+              <p className="muted mt-0.5 mb-0 text-xs">
                 Tambahkan satu atau beberapa baris evidence sekaligus. Seluruhnya akan tersimpan saat klik <strong>Simpan poin</strong>.
               </p>
             </div>
-            <button type="button" className="btn btn-secondary border-red-200 text-red-900" onClick={addEvidenceRow}>
-              <Plus size={17} />
+            <button type="button" className="btn btn-secondary border-red-200 text-xs text-red-900" onClick={addEvidenceRow}>
+              <Plus size={15} />
               Tambah Evidence
             </button>
           </div>

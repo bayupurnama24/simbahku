@@ -37,12 +37,12 @@ export function SiteFooter() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <strong>Komisi Pemilihan Umum Kota Cirebon</strong>
-          <p className="mt-2 max-w-xl text-sm">
+          <strong className="text-sm font-semibold text-white">Komisi Pemilihan Umum Kota Cirebon</strong>
+          <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-gray-400">
             Transparansi tindak lanjut hasil pleno rutin dalam satu ruang monitoring yang mudah dipahami.
           </p>
         </div>
-        <p className="text-sm">© 2026 KPU Kota Cirebon</p>
+        <p className="text-xs text-gray-400">© 2026 KPU Kota Cirebon</p>
       </div>
     </footer>
   );

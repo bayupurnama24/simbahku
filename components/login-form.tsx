@@ -32,20 +32,20 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={submit} className="card login-card p-7">
-      <div className="mb-7 text-center">
+    <form onSubmit={submit} className="card login-card p-6 sm:p-7">
+      <div className="mb-6 text-center">
         <span className="login-logo-wrap">
           <KpuLogo className="login-logo" />
         </span>
-        <h1 className="mt-4 text-2xl font-black">Masuk ke sistem</h1>
-        <p className="muted mx-auto mt-2 max-w-xs text-sm">
+        <h1 className="mt-3.5 text-xl font-extrabold tracking-tight text-gray-900">Masuk ke sistem</h1>
+        <p className="muted mx-auto mt-1.5 max-w-xs text-xs leading-relaxed">
           Monitoring tindak lanjut Berita Acara Pleno Rutin KPU Kota Cirebon.
         </p>
       </div>
 
-      {error && <div className="mb-4 rounded-xl bg-red-50 p-3 text-sm font-bold text-red-800">{error}</div>}
+      {error && <div className="mb-4 rounded-xl bg-red-50 p-3 text-xs font-semibold text-red-800">{error}</div>}
 
-      <label className="mb-4 block">
+      <label className="mb-3.5 block">
         <span className="label">Username</span>
         <input
           className="input"
@@ -77,7 +77,7 @@ export function LoginForm() {
             aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
             onClick={() => setShowPassword((value) => !value)}
           >
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         </span>
       </label>
@@ -85,7 +85,7 @@ export function LoginForm() {
       <button disabled={loading} className="btn btn-primary w-full">
         {loading ? (
           <>
-            <Loader2 className="animate-spin" size={17} />
+            <Loader2 className="animate-spin" size={16} />
             Memeriksa...
           </>
         ) : (

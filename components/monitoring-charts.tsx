@@ -1,4 +1,5 @@
 "use client";
+
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { dashboardStats, monthlyProgress } from "@/lib/utils";
 import type { BeritaAcaraData } from "@/types";
@@ -44,15 +45,15 @@ export function MonitoringCharts({ items }: { items: BeritaAcaraData[] }) {
 
   return (
     <div className="charts-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.35fr)", gap: 16 }}>
-      <section className="card" style={{ padding: 22 }}>
-        <div className="flex items-center justify-between mb-1">
-          <h3 className="font-extrabold text-lg text-gray-900">Status Poin</h3>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-100">
+      <section className="card p-5">
+        <div className="mb-0.5 flex items-center justify-between gap-2">
+          <h3 className="text-base font-bold text-gray-900">Status Poin</h3>
+          <span className="rounded-full border border-red-100 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">
             Total {s.totalPoin}
           </span>
         </div>
-        <p className="muted text-xs mb-3">Distribusi status tindak lanjut hasil pleno</p>
-        <div style={{ height: 240 }}>
+        <p className="muted mb-3 text-xs">Distribusi status tindak lanjut hasil pleno</p>
+        <div style={{ height: 230 }}>
           <ResponsiveContainer>
             <PieChart>
               <defs>
@@ -67,8 +68,8 @@ export function MonitoringCharts({ items }: { items: BeritaAcaraData[] }) {
                 data={status}
                 dataKey="value"
                 nameKey="name"
-                innerRadius={58}
-                outerRadius={92}
+                innerRadius={56}
+                outerRadius={88}
                 paddingAngle={4}
                 strokeWidth={2}
                 stroke="#fff"
@@ -79,37 +80,38 @@ export function MonitoringCharts({ items }: { items: BeritaAcaraData[] }) {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  borderRadius: 14,
-                  border: "1px solid #e7eaf0",
-                  boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
+                  borderRadius: 12,
+                  border: "1px solid #e4e7ef",
+                  boxShadow: "0 8px 20px rgba(0,0,0,0.08)",
+                  fontSize: 12,
                   fontWeight: 600,
                 }}
               />
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold pt-1">
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 pt-2 text-xs font-medium text-gray-600">
           {status.map((x) => (
-            <span key={x.name} className="flex items-center gap-2">
+            <span key={x.name} className="flex items-center gap-1.5">
               <i
-                className="h-2.5 w-2.5 rounded-full shadow-sm"
+                className="h-2.5 w-2.5 rounded-full"
                 style={{ background: `linear-gradient(135deg, ${x.from}, ${x.to})` }}
               />
-              {x.name}: <strong className="text-gray-900">{x.value}</strong>
+              {x.name}: <strong className="font-bold text-gray-900">{x.value}</strong>
             </span>
           ))}
         </div>
       </section>
 
-      <section className="card" style={{ padding: 22 }}>
-        <div className="flex items-center justify-between mb-1">
-          <h3 className="font-extrabold text-lg text-gray-900">Progress per Bulan</h3>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-red-50 to-orange-50 text-red-700 border border-red-100">
+      <section className="card p-5">
+        <div className="mb-0.5 flex items-center justify-between gap-2">
+          <h3 className="text-base font-bold text-gray-900">Progress per Bulan</h3>
+          <span className="rounded-full border border-red-100 bg-gradient-to-r from-red-50 to-orange-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">
             Rata-rata {s.progress}%
           </span>
         </div>
-        <p className="muted text-xs mb-3">Persentase capaian dan tren pengerjaan sepanjang tahun</p>
-        <div style={{ height: 275 }}>
+        <p className="muted mb-3 text-xs">Persentase capaian dan tren pengerjaan sepanjang tahun</p>
+        <div style={{ height: 260 }}>
           <ResponsiveContainer>
             <BarChart data={monthly}>
               <defs>
@@ -124,8 +126,8 @@ export function MonitoringCharts({ items }: { items: BeritaAcaraData[] }) {
               <XAxis
                 dataKey="bulan"
                 tickLine={false}
-                axisLine={{ stroke: "#e7eaf0" }}
-                tick={{ fill: "#667085", fontSize: 12, fontWeight: 600 }}
+                axisLine={{ stroke: "#e4e7ef" }}
+                tick={{ fill: "#667085", fontSize: 12, fontWeight: 500 }}
               />
               <YAxis
                 domain={[0, 100]}
@@ -137,19 +139,17 @@ export function MonitoringCharts({ items }: { items: BeritaAcaraData[] }) {
               <Tooltip
                 cursor={{ fill: "rgba(128, 0, 0, 0.04)" }}
                 contentStyle={{
-                  borderRadius: 14,
-                  border: "1px solid #e7eaf0",
-                  boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
+                  borderRadius: 12,
+                  border: "1px solid #e4e7ef",
+                  boxShadow: "0 8px 20px rgba(0,0,0,0.08)",
+                  fontSize: 12,
                   fontWeight: 600,
                 }}
                 formatter={(value) => [`${value}%`, "Progress"]}
               />
-              <Bar dataKey="progress" name="Progress (%)" radius={[8, 8, 2, 2]}>
+              <Bar dataKey="progress" name="Progress (%)" radius={[7, 7, 2, 2]}>
                 {monthly.map((m) => (
-                  <Cell
-                    key={m.bulan}
-                    fill={`url(#colorMonth${m.bulanIndex})`}
-                  />
+                  <Cell key={m.bulan} fill={`url(#colorMonth${m.bulanIndex})`} />
                 ))}
               </Bar>
             </BarChart>

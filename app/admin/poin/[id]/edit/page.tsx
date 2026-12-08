@@ -15,7 +15,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <div className="page-head">
         <div>
           <span className="eyebrow">Update tindak lanjut</span>
-          <h1 className="mt-2 text-3xl font-black">Edit Poin Rencana</h1>
+          <h1 className="page-title">Edit Poin Rencana</h1>
         </div>
         <DeleteButton url={"/api/poin/" + id} redirectTo={"/admin/berita-acara/" + point.beritaAcaraId} label="Hapus Poin" />
       </div>
