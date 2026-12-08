@@ -8,6 +8,7 @@ export const STATUS_PROGRESS: Record<StatusPoin,number> = {
   SUDAH_DILAKSANAKAN: 100, DALAM_PROSES: 50, BELUM_DILAKSANAKAN: 0, DIBATALKAN: 0
 };
 export const PJ_LABEL: Record<PenanggungJawab,string> = {
+  SEKRETARIS: "Sekretaris",
   KEUANGAN_UMUM_LOGISTIK: "Subbagian Keuangan, Umum & Logistik",
   TEKNIS_PEMILU_HUKUM: "Subbagian Teknis Penyelenggara Pemilu & Hukum",
   PERENCANAAN_DATA_INFORMASI: "Subbagian Perencanaan, Data & Informasi",

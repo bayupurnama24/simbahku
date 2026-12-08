@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "PenanggungJawab" ADD VALUE IF NOT EXISTS 'SEKRETARIS';
